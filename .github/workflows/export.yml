@@ -147,4 +147,3 @@ jobs:
             dist/DroneBattle.exe
             dist/drone-battle.apk
           generate_release_notes: true
-
