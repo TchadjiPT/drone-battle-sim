@@ -1,0 +1,198 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/boot/Boot.gd" id="1_boot"]
+[ext_resource type="VideoStream" path="res://assets/video/loading_loop.ogv" id="2_clip"]
+[ext_resource type="Texture2D" path="res://assets/ui/game_icon.png" id="3_icon"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sun"]
+bg_color = Color(1, 0.8, 0.55, 1)
+corner_radius_top_left = 400
+corner_radius_top_right = 400
+corner_radius_bottom_right = 400
+corner_radius_bottom_left = 400
+anti_aliasing = 2
+
+[node name="Boot" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_boot")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.043, 0.063, 0.11, 1)
+
+[node name="SkyBandHigh" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_top = 0.28
+anchor_right = 1.0
+anchor_bottom = 0.37
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.16, 0.13, 0.28, 1)
+
+[node name="SkyBandMid" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_top = 0.37
+anchor_right = 1.0
+anchor_bottom = 0.425
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.45, 0.22, 0.28, 1)
+
+[node name="SkyBandLow" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_top = 0.425
+anchor_right = 1.0
+anchor_bottom = 0.46
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.78, 0.38, 0.22, 1)
+
+[node name="Sun" type="Panel" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.45
+anchor_right = 0.5
+anchor_bottom = 0.45
+offset_left = -75.0
+offset_top = -75.0
+offset_right = 75.0
+offset_bottom = 75.0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sun")
+
+[node name="Sea" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_top = 0.46
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.027, 0.075, 0.125, 1)
+
+[node name="Glint1" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_left = 0.44
+anchor_top = 0.475
+anchor_right = 0.56
+anchor_bottom = 0.487
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.95, 0.55, 0.28, 0.5)
+
+[node name="Glint2" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_left = 0.4
+anchor_top = 0.51
+anchor_right = 0.6
+anchor_bottom = 0.519
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.9, 0.5, 0.26, 0.34)
+
+[node name="Glint3" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_left = 0.46
+anchor_top = 0.545
+anchor_right = 0.54
+anchor_bottom = 0.553
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.9, 0.5, 0.26, 0.26)
+
+[node name="Glint4" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_left = 0.37
+anchor_top = 0.585
+anchor_right = 0.63
+anchor_bottom = 0.592
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.85, 0.48, 0.25, 0.16)
+
+[node name="Horizon" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_top = 0.46
+anchor_bottom = 0.46
+offset_top = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+mouse_filter = 0
+color = Color(1, 0.62, 0.32, 0.5)
+
+[node name="Clip" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+stream = ExtResource("2_clip")
+expand = true
+
+[node name="OpenPrompt" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.1
+anchor_top = 1.0
+anchor_right = 0.9
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_bottom = -10.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.9, 0.8, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.025, 0.04, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 18
+text = "Click to open Aerie"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameIcon" type="TextureRect" parent="."]
+z_index = 5
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.869
+anchor_top = 0.794
+anchor_right = 0.869
+anchor_bottom = 0.794
+offset_left = -51.75
+offset_top = -51.75
+offset_right = 51.75
+offset_bottom = 51.75
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.02, 0.025, 0.04, 1)

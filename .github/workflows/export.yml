@@ -1,0 +1,88 @@
+name: Export Builds
+
+# Two ways to get binaries — both need NO local toolchain:
+#   1. Manual: Actions tab → "Export Builds" → Run workflow (downloads appear as
+#      build artifacts on the run page).
+#   2. Release: push a tag like `v1.0` → builds AND publishes a GitHub Release
+#      with the .exe and .apk attached.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  windows:
+    name: Windows (.exe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Godot + export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          export-templates: true
+
+      - name: Export Windows Desktop
+        run: |
+          mkdir -p build
+          godot --headless --path game \
+            --export-release "Windows Desktop" build/DroneBattle.exe
+
+      - name: Upload .exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: drone-battle-windows
+          path: build/DroneBattle.exe
+
+  android:
+    name: Android (.apk)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # This action installs Godot + templates, wires the Android SDK / JDK into
+      # Godot's editor settings, and runs the export using our "Android" preset.
+      # By default it produces a debug-signed APK (installs fine via sideload,
+      # no secrets needed). To switch to a release keystore, see BUILD.md.
+      - name: Export Android APK
+        uses: dulvui/godot-android-export@v4
+        with:
+          godot-version: ${{ env.GODOT_VERSION }}
+          godot-channel: stable
+          working-directory: game
+
+      - name: Upload .apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: drone-battle-android
+          path: |
+            build/drone-battle.apk
+            build/**/*.apk
+
+  release:
+    name: Publish GitHub Release
+    needs: [windows, android]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/DroneBattle.exe
+            dist/drone-battle.apk
+          generate_release_notes: true

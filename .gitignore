@@ -1,0 +1,43 @@
+# Publishing policy: the GitHub repo carries ONLY the Godot project (game/)
+# plus minimal scaffolding (CI workflow + docs). Everything else at the repo
+# root — tools/, IMPORT/, engine binaries, scratch — is internal working
+# material and stays private. We do this with an allowlist: ignore the whole
+# top level, then re-include just the publishable paths.
+
+# Ignore everything at the repo root...
+/*
+
+# ...except the project itself and the files that make it publishable.
+!/game/
+!/.github/
+!/README.md
+!/BUILD.md
+!/.gitignore
+!/LICENSE
+!/LICENSE.md
+
+# ---- Inside game/ and elsewhere: never commit these ----
+
+# Godot import cache (regenerated on first open)
+game/.godot/
+.godot/
+
+# Build outputs (produced by CI or a local export, not source)
+build/
+*.exe
+*.pck
+*.apk
+*.aab
+*.keystore
+
+# Verification scratch (screenshots / logs)
+.tmp-verify/
+
+# Tool scratch, if anything ever lands inside game/
+tools/asset_processing.log
+tools/asset_processing_report.json
+
+# OS cruft
+Thumbs.db
+desktop.ini
+.DS_Store
