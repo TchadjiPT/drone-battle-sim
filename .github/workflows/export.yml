@@ -57,9 +57,13 @@ jobs:
       - name: Export Windows Desktop
         run: |
           set -euo pipefail
-          mkdir -p build
-          godot --headless --path game --export-release "Windows Desktop" build/DroneBattle.exe
-          ls -l build
+          OUT="$GITHUB_WORKSPACE/build"
+          mkdir -p "$OUT"
+          # Absolute paths: with --path game, a relative "build/..." would be
+          # resolved against game/ and not exist.
+          godot --headless --path "$GITHUB_WORKSPACE/game" \
+            --export-release "Windows Desktop" "$OUT/DroneBattle.exe"
+          ls -l "$OUT"
 
       - name: Upload .exe
         uses: actions/upload-artifact@v4
@@ -112,14 +116,14 @@ jobs:
           set -euo pipefail
           # Let Godot generate a valid editor settings file, then append the
           # two Android paths it needs for a headless export.
-          timeout 120 godot --headless --editor --path game --quit-after 5 || true
+          timeout 120 godot --headless --editor --path "$GITHUB_WORKSPACE/game" --quit-after 5 || true
           ES="$(ls "$HOME/.config/godot/"editor_settings-4*.tres 2>/dev/null | head -n1 || true)"
           if [ -z "$ES" ]; then
             mkdir -p "$HOME/.config/godot"
             ES="$HOME/.config/godot/editor_settings-4.x.tres"
             printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\n' > "$ES"
           fi
-          printf 'export/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' \
+          printf 'export/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\nexport/android/shutdown_adb_on_exit = false\n' \
             "${ANDROID_HOME:-$ANDROID_SDK_ROOT}" "$JAVA_HOME" >> "$ES"
           echo "editor settings: $ES"
           grep -E 'android_sdk_path|java_sdk_path' "$ES" || true
@@ -127,12 +131,13 @@ jobs:
       - name: Export Android (debug-signed APK)
         run: |
           set -euo pipefail
-          mkdir -p build
+          OUT="$GITHUB_WORKSPACE/build"
+          mkdir -p "$OUT"
           # --export-debug uses Godot's auto-generated debug keystore: free, no
           # secrets, installs via sideload. Switch to --export-release only if
           # you add a release keystore (see BUILD.md).
-          godot --headless --path game --export-debug "Android" build/drone-battle.apk
-          echo "outputs:"; find build -name '*.apk' -o -name '*.aab' || true
+          godot --headless --path "$GITHUB_WORKSPACE/game" --export-debug "Android" "$OUT/drone-battle.apk"
+          echo "outputs:"; find "$OUT" -name '*.apk' -o -name '*.aab' || true
 
       - name: Upload .apk
         uses: actions/upload-artifact@v4
