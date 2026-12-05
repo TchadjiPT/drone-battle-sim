@@ -39,7 +39,15 @@ jobs:
           curl -fsSL -o godot.zip     "${BASE}/Godot_v${GODOT_ASSET}_linux.x86_64.zip"
           curl -fsSL -o templates.tpz "${BASE}/Godot_v${GODOT_ASSET}_export_templates.tpz"
           unzip -q godot.zip
-          sudo ln -sf "$RUNNER_TEMP/Godot_v${GODOT_ASSET}_linux.x86_64/Godot_v${GODOT_ASSET}_linux.x86_64" /usr/local/bin/godot
+          # Linux editor zip is a single flat binary (not a folder) — locate it
+          # robustly, make it executable, and put a stable `godot` on PATH.
+          mapfile -t GDBINS < <(find "$RUNNER_TEMP" -maxdepth 3 -type f -name 'Godot_*_linux.x86_64' 2>/dev/null)
+          if [ "${#GDBINS[@]}" -eq 0 ]; then
+            echo "Godot binary not found after unzip. Extracted files:"; find "$RUNNER_TEMP" -maxdepth 3 -type f; exit 1
+          fi
+          chmod +x "${GDBINS[0]}"
+          sudo ln -sf "${GDBINS[0]}" /usr/local/bin/godot
+          echo "linked ${GDBINS[0]} -> $(command -v godot)"
           mkdir -p "$DEST"
           unzip -q -d tpl templates.tpz
           cp -a tpl/templates/. "$DEST/"
@@ -74,7 +82,15 @@ jobs:
           curl -fsSL -o godot.zip     "${BASE}/Godot_v${GODOT_ASSET}_linux.x86_64.zip"
           curl -fsSL -o templates.tpz "${BASE}/Godot_v${GODOT_ASSET}_export_templates.tpz"
           unzip -q godot.zip
-          sudo ln -sf "$RUNNER_TEMP/Godot_v${GODOT_ASSET}_linux.x86_64/Godot_v${GODOT_ASSET}_linux.x86_64" /usr/local/bin/godot
+          # Linux editor zip is a single flat binary (not a folder) — locate it
+          # robustly, make it executable, and put a stable `godot` on PATH.
+          mapfile -t GDBINS < <(find "$RUNNER_TEMP" -maxdepth 3 -type f -name 'Godot_*_linux.x86_64' 2>/dev/null)
+          if [ "${#GDBINS[@]}" -eq 0 ]; then
+            echo "Godot binary not found after unzip. Extracted files:"; find "$RUNNER_TEMP" -maxdepth 3 -type f; exit 1
+          fi
+          chmod +x "${GDBINS[0]}"
+          sudo ln -sf "${GDBINS[0]}" /usr/local/bin/godot
+          echo "linked ${GDBINS[0]} -> $(command -v godot)"
           mkdir -p "$DEST"
           unzip -q -d tpl templates.tpz
           cp -a tpl/templates/. "$DEST/"
